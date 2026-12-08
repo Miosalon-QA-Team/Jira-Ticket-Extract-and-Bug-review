@@ -1,0 +1,105 @@
+# Bug Review Process & Document Guidelines
+
+After extracting ticket data from Jira, we prepare a report file for our weekly **Bug Review meeting**.
+In this meeting, the team reviews all customer support tickets created during the specified time period to report:
+1. Total tickets received from the support team.
+2. Breakdown of tickets across: **Bugs**, **Enhancement**, and **Internal Support**.
+3. Detailed breakdown of each ticket's core technical problem, affected page/module, root cause, and current status.
+
+---
+
+## 📌 Document Format Template
+
+```text
+# Bug Review Meeting Document
+**Period: DD/MM/YYYY To DD/MM/YYYY**
+
+## Tickets:
+
+| Tickets | Count |
+| :--- | :---: |
+| Total Tickets | [NUMBER] |
+| Bugs | [NUMBER] |
+| Enhancement | [NUMBER] |
+| Internal Support | [NUMBER] |
+
+## Repeated Issues:
+
+| Ticket Type | Ticket Numbers | Issue (Short Description) | Repeated Count |
+| :--- | :--- | :--- | :---: |
+| [TYPE] | [KEY-1, KEY-2, ...] | [Short Description of Repeated Issue] | [N] times |
+
+*(or "None recorded for this period." if no tickets are repeated)*
+
+## Ticket Details
+
+### Bugs:
+1. [TICKET-ID]: [Meaningful Summary]
+   - Exact Issue: [Short, crisp technical issue description]
+   - Root Cause / Resolution: [RC from tech comments / resolution status]
+   - Status: [Current Status]
+...
+
+### Enhancement:
+1. [TICKET-ID]: [Meaningful Summary]
+   - Exact Requirement: [Short, crisp requirement / feature requested]
+   - Status / Update: [Progress / feasibility update]
+   - Status: [Current Status]
+...
+
+### Internal Support:
+1. [TICKET-ID]: [Meaningful Summary]
+   - Exact Request: [Short, crisp operational support request]
+   - Action Taken / Workaround: [Action executed / workaround shared]
+   - Status: [Current Status]
+...
+```
+
+---
+
+## ⚠️ Mandatory Rules for Extracting & Writing Details
+
+### 1. Date Period Format
+* Date range header must strictly follow the format: **`Period: DD/MM/YYYY To DD/MM/YYYY`** (e.g. `Period: 09/11/2026 To 11/11/2026`), using `DD/MM/YYYY` and capitalized `To`.
+
+### 2. Summary Table Format (Column and Row Layout)
+* The summary table under `## Tickets:` must use a 2-column layout (`Tickets` | `Count`), where each ticket category (`Total Tickets`, `Bugs`, `Enhancement`, `Internal Support`) has its own row:
+  ```markdown
+  | Tickets | Count |
+  | :--- | :---: |
+  | Total Tickets | 3 |
+  | Bugs | 1 |
+  | Enhancement | 0 |
+  | Internal Support | 2 |
+  ```
+
+### 3. Section Header
+* The details section header must be titled **`## Ticket Details`** (not conversational phrases like *"in the Below section need to mention the details of the tickets"*).
+
+### 4. Zero Generic Ticket Summaries
+* **Do NOT use generic Jira titles** such as *"Conversation with [Client/Person Name]"* or vague titles like *"Regarding..."*. These are support chat headers and provide no technical context in a review meeting.
+* **Review all comments** (especially the initial support report and developer notes) to formulate a clear, meaningful summary reflecting the **exact technical problem and the affected page/module** (e.g. *"Appointments stuck in processing state"*, *"Service Reminder Insights not displaying data"*).
+* **Only keep the Jira summary** if it already explicitly describes the exact issue and page (e.g. *"Plans & Billing Page Not Loading"*), and strip trailing filler like *"– Kindly Investigate"* or client outlet suffixes like *"| Barberforce Barbershop"*.
+
+### 5. Zero Conversational & Support Filler Text
+* Strictly remove all conversational greetings, polite requests, and support boilerplate from descriptions:
+  * ❌ *"We request you to kindly investigate the issue and reprocess both appointments"*
+  * ❌ *"Kindly investigate this issue, identify the root cause, and share a resolution"*
+  * ❌ *"This ticket is being raised as a reference from the Support Team"*
+  * ❌ *"Kindly check and clear this campaign from your end"*
+  * ❌ *"Please review and share your feedback"*
+  * ❌ *"Please investigate and let us know if recovery is possible"*
+
+### 6. Short, Crisp, and Clear "Exact Issue"
+* The **Exact Issue** section must be **short, concise, and focused** (maximum 1–2 direct sentences).
+* State only **what is broken or requested**, the **affected module/page**, and the direct operational impact.
+* Avoid overly long, descriptive paragraphs or chat transcripts.
+
+### 7. Repeated Issues Tracking
+* In case any issue is reported multiple times during the review period across different tickets, it must be detected and documented under the **`## Repeated Issues:`** section.
+* For each repeated issue, you must state:
+  1. **Ticket Type**: The category (e.g. `Bug`, `Internal Support`, `Enhancement`).
+  2. **List of Ticket Numbers**: Comma-separated list of all matching tickets (e.g. `MIOS-11772, MIOS-11773`).
+  3. **Issue (Short Description)**: A short, clear description of the repeated technical issue or request.
+  4. **Repeated Count**: Number of times the issue occurred during the period (e.g. `2 times`).
+* If no issues were repeated during the period, explicitly state: *"None recorded for this period."*

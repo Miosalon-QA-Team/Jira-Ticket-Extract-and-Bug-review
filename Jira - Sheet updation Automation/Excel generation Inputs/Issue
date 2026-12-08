@@ -1,0 +1,142 @@
+# Jira Open API – Excel Ticket Update Automation Analysis
+
+## Objective
+
+We currently use **Jira** to manage customer support tickets. We maintain multiple Jira projects, and the **MIOS project** is specifically used for handling customer tickets.
+
+At present, the Jira ticket status is updated manually by our team. This manual Jira status update is working correctly and does not need to be automated.
+
+However, we also maintain a separate **Excel sheet** containing information about all customer Jira tickets. The Excel sheet is currently updated manually, which is repetitive and time-consuming.
+
+The goal is to automate the **Excel sheet update using the Jira Open API**, while continuing to manage ticket statuses manually in Jira.
+
+## Current Process
+
+### Jira
+
+* Multiple projects are maintained in Jira.
+* The **MIOS project** is used for customer tickets.
+* Customer tickets are created and managed in Jira.
+* Ticket status is manually updated by the support/QA team.
+* There is no current requirement to automate Jira ticket status updates.
+
+### Excel
+
+We maintain an Excel sheet containing the following information:
+
+| Excel Column         | Source |
+| -------------------- | ------ |
+| Ticket Creation Date | Jira   |
+| Ticket Number        | Jira   |
+| Summary              | Jira   |
+| Last Comment         | Jira   |
+| Ticket Status        | Jira   |
+| Ticket Type          | Jira   |
+
+Currently, all of these values are manually entered or updated in Excel.
+
+## Proposed Automation
+
+We want to automate the Excel update process using the **Jira Open API**.
+
+The expected flow is:
+
+```text
+Jira – MIOS Project
+        ↓
+   Jira Open API
+        ↓
+Fetch Customer Tickets
+        ↓
+Extract Required Fields
+        ↓
+Compare with Existing Excel Data
+        ↓
+Create / Update Excel Records
+```
+
+The automation should retrieve the latest ticket information from Jira and update the corresponding Excel sheet.
+
+## Important Constraint
+
+We are currently using the **Jira Free version**.
+
+Please analyse whether the Jira Free version provides sufficient API access for this automation.
+
+Do not assume that API access is unavailable simply because we are using the Free plan. Verify the available Jira REST/Open API capabilities and identify any Free-plan limitations that could affect this solution.
+
+## Required Analysis
+
+Please prepare a detailed technical feasibility analysis covering the following areas.
+
+
+
+
+
+
+### . Error Handling
+
+The automation should handle scenarios such as:
+
+* Jira API unavailable.
+* Authentication failure.
+* API rate limit exceeded.
+* Invalid Jira project.
+* Ticket not found.
+* Missing comment.
+* Missing ticket type.
+* Excel file unavailable.
+* Excel file locked/open.
+* Duplicate ticket numbers.
+* Network failure.
+* Partial synchronization failure.
+
+Recommend an appropriate logging and retry mechanism.
+
+### 9. Scheduling
+
+Recommend how frequently the Excel sheet should be synchronized.
+
+Compare:
+
+* Manual execution
+
+Since this is a customer ticket tracking sheet, recommend the most practical option considering Jira Free limitations.
+
+### 10. Data Mapping
+
+Create a proposed mapping table:
+
+| Excel Column         | Jira Field/API Value | Transformation Required |
+| -------------------- | -------------------- | ----------------------- |
+| Ticket Creation Date |                      |                         |
+| Ticket Number        |                      |                         |
+| Summary              |                      |                         |
+| Last Comment         |                      |                         |
+| Ticket Status        |                      |                         |
+| Ticket Type          |                      |                         |
+
+
+
+
+
+I need to update the Excel sheet data structure using the following column layout:
+
+| Date | Issue Type | Ticket ID | Issue Case | Issue Sub Case | Summary | RC | Engineer Name | QA Name | Status |
+
+### Details of Each Column:
+
+* **Date**: The ticket creation date formatted as DD/MM/YYYY.
+* **Issue Type**: Mapped to "Bug" for bug-related tickets or "Internal Support" for all other ticket types.
+* **Ticket ID**: The Jira issue key (e.g., MIOS-11965).
+* **Issue Case**: The module name(s) identified from the first comment. If the issue concerns multiple modules, all matched names are listed separated by " / ".
+* **Issue Sub Case**: A short, action-oriented description rephrased from the first comment to capture the exact technical issue, cleaned of any greetings, run-on words, or grammatical typos.
+* **Summary**: The summary title of the ticket.
+* **RC**: The content of the last comment on the ticket.
+* **Engineer Name**: The executing engineer's name, retrieved from the `config.properties` file during execution.
+* **QA Name**: The QA reviewer's name, retrieved from the `config.properties` file during execution.
+* **Status**: The current status of the Jira ticket.
+
+
+
+
